@@ -1,12 +1,13 @@
 // Guarda o curso na primeira visita e o serve sem rede depois. Gerado por scripts/publicar.mjs.
-const GUARDADO = 'curso-e5917baffff6';
+const GUARDADO = 'curso-d5db5fed5894';
 const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-mascara-512.png', 'icone-180.png'];
 
 self.addEventListener('install', (evento) => {
-  // { cache: 'reload' } ignora a cópia do navegador: o que entra aqui é o que está publicado
+  // { cache: 'no-cache' } pergunta ao servidor se a cópia do navegador ainda é a publicada: o que entra aqui
+  // é sempre a versão do ar, e a primeira visita não baixa a página duas vezes
   evento.waitUntil(
     caches.open(GUARDADO)
-      .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'no-cache' }))))
       .then(() => self.skipWaiting()),
   );
 });
