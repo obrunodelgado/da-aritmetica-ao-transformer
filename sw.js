@@ -1,5 +1,5 @@
 // Guarda o curso na primeira visita e o serve sem rede depois. Gerado por scripts/publicar.mjs.
-const GUARDADO = 'curso-cbbd72f34952';
+const GUARDADO = 'curso-688b0b2c7735';
 const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-mascara-512.png', 'icone-180.png'];
 
 self.addEventListener('install', (evento) => {
